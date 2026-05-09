@@ -8,9 +8,12 @@ import org.openqa.selenium.chrome.ChromeOptions;
 public class App {
     public static void main(String[] args) {
 
-        ChromeOptions options = new ChromeOptions();
-
         // 🔥 Required for Jenkins/Linux
+        System.setProperty("webdriver.chrome.driver", "/usr/bin/chromedriver");
+
+	ChromeOptions options = new ChromeOptions();
+
+	options.setBinary("/usr/bin/chromium-browser");
         options.addArguments("--headless=new");
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
